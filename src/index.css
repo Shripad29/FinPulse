@@ -1,0 +1,49 @@
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900;
+  }
+
+  .heading {
+    @apply text-slate-800 dark:text-white;
+  }
+
+  .muted-text {
+    @apply text-slate-500 dark:text-slate-400;
+  }
+
+  .input-field {
+    @apply rounded-lg border border-slate-300 bg-white text-slate-900 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white;
+  }
+}
+
+/* Remove mouse/touch focus outlines from charts,
+   while preserving keyboard focus indicators. */
+
+.recharts-wrapper:focus:not(:focus-visible),
+.recharts-surface:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Remove pointer/touch focus outline from active pie sectors */
+.recharts-sector:focus:not(:focus-visible) {
+  outline: none;
+}
+
