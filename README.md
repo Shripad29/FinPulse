@@ -126,7 +126,7 @@ Follow these steps to clone and run FinPulse on your local machine.
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Shripad29/FinPulse
 ```
 
 ### 2. Navigate to the project directory
