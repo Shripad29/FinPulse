@@ -1,81 +1,131 @@
 # FinPulse — Business Transaction Analytics Dashboard
 
-A modern, responsive fintech dashboard for monitoring business transactions, analyzing payment performance, and understanding revenue trends through interactive data visualizations.
+FinPulse is a frontend application for exploring business transactions and understanding payment performance. It provides a dashboard with key metrics, transaction management tools, customer analytics, and interactive charts.
 
-FinPulse is a frontend-focused business analytics application built with React, JavaScript, Tailwind CSS, and Recharts. It provides an intuitive interface for exploring transaction data, monitoring key metrics, and analyzing customer activity.
-
-## Overview
-
-FinPulse simulates a business transaction analytics platform where users can monitor payment performance, explore transaction records, analyze customer spending, and customize dashboard preferences.
-
-The application uses 1,000 locally generated transaction records to demonstrate practical frontend data handling, filtering, and analytics workflows.
+I built this project using React, JavaScript, Tailwind CSS, and Recharts. It uses locally generated transaction data to demonstrate how a business analytics dashboard can handle and display financial information.
 
 ## Live Demo
 
-**Live Application:** https://getfinpulse.vercel.app/
+**Live Application:** [https://getfinpulse.vercel.app/](https://getfinpulse.vercel.app/)
 
-Explore the FinPulse dashboard, manage simulated transactions,
-analyze customer activity, and customize application settings.
+## Screenshots
 
-## Key Features
+### Dashboard
 
-### Dashboard & Analytics
-- Interactive KPI cards for transaction and payment metrics.
+**Dashboard Overview**
+
+![Dashboard Overview](public/screenshots/dashboard-overview.png)
+
+**Revenue Trend & Transaction Volume**
+
+![Revenue Trend and Transaction Volume](public/screenshots/dashboard-revenue-volume.png)
+
+**Payment Status & Payment Method Distribution**
+
+![Payment Analytics](public/screenshots/dashboard-payment-analytics.png)
+
+### Transactions
+
+![Transactions Page](public/screenshots/transactions.png)
+
+### Customers
+
+![Customers Page](public/screenshots/customers.png)
+
+### Analytics
+
+**Analytics Overview**
+
+![Analytics Overview](public/screenshots/analytics-overview.png)
+
+**Analytics Details**
+
+![Analytics Details](public/screenshots/analytics-details.png)
+
+### Settings
+
+![Settings Page](public/screenshots/settings.png)
+
+## Features
+
+### Dashboard
+- KPI cards displaying transaction and payment metrics.
 - Revenue trend and transaction volume charts.
 - Payment status and payment method distribution charts.
-- Date range filtering, including custom date selection.
-- Dynamic dashboard metrics and visualizations based on filtered data.
+- Date filters, including custom date selection.
+- Metrics and charts update according to the selected date range.
 
 ### Transaction Management
-- Search transactions by transaction ID or customer name.
-- Filter transactions by payment status and payment method.
-- Sort transactions by date and transaction amount.
+- Search by transaction ID or customer name.
+- Filter by payment status and payment method.
+- Sort by transaction date and amount.
 - Pagination with page navigation.
-- Transaction details drawer with interactive controls.
+- View transaction information in a details drawer.
 - Export filtered and sorted transaction records to CSV.
 
 ### Customer Analytics
 - Search customers by name or customer ID.
 - Sort customer records.
-- Customer spending and transaction metrics.
-- Top five customers ranked by successful transaction value.
-- Customer details with recent transaction history.
+- View customer spending and transaction metrics.
+- Identify the top five customers by successful transaction value.
+- Open customer details and view recent transaction history.
 
-### Application Settings
-- Customizable business profile information.
-- Date format preferences.
-- Light and dark theme preferences.
-- Persistent settings using browser localStorage.
-- Save and reset functionality.
+### Settings
+- Update business profile information.
+- Choose date format preferences.
+- Switch between light and dark themes.
+- Save preferences using browser localStorage.
+- Reset application settings.
 
-### User Experience
-- Responsive dashboard interface.
+### User Interface
+- Responsive layouts.
 - Reusable React components.
-- Custom dropdown component with keyboard navigation and accessibility support.
+- Custom dropdowns with keyboard navigation.
 - Empty states and interactive feedback.
-- Consistent styling across application pages.
+- Theme-aware scrollbar styling.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| React 19 | Component-based UI development |
+| React 19 | Building the user interface |
 | JavaScript (ES6+) | Application logic and data processing |
-| Tailwind CSS v4 | Responsive styling |
-| Vite | Development server and production build |
+| Tailwind CSS v4 | Styling and responsive layouts |
+| Vite | Development server and production builds |
 | React Router | Client-side navigation |
-| Recharts | Interactive data visualizations |
-| Vitest | Unit and component testing |
-| React Testing Library | Component behavior testing |
-| User Event | Simulating user interactions |
-| Oxlint | Code quality and linting |
+| Recharts | Charts and data visualization |
+| Vitest | Automated testing |
+| React Testing Library | Component testing |
+| User Event | Testing user interactions |
+| Oxlint | Code linting |
 | Git & GitHub | Version control |
+| Vercel | Deployment |
+
+## Engineering Highlights
+
+- **Data processing:** Used JavaScript array methods to search, filter, sort, and calculate transaction metrics.
+- **Component reuse:** Built reusable components for common UI elements and charts.
+- **Dynamic charts:** Updated chart data based on the selected date range.
+- **State management:** Used React state to manage filters, search, sorting, pagination, and UI interactions.
+- **Persistent settings:** Used localStorage to save user preferences across page refreshes.
+- **Routing:** Used React Router for navigation between application pages.
+- **Deployment:** Configured Vercel rewrites to support direct access and refreshing of React Router routes.
+- **Testing:** Added automated tests using Vitest and React Testing Library.
 
 ## Project Structure
 
 ```text
 FinPulse/
 ├── public/
+│   ├── screenshots/
+│   │   ├── analytics-details.png
+│   │   ├── analytics-overview.png
+│   │   ├── customers.png
+│   │   ├── dashboard-overview.png
+│   │   ├── dashboard-payment-analytics.png
+│   │   ├── dashboard-revenue-volume.png
+│   │   ├── settings.png
+│   │   └── transactions.png
 │   └── favicon.png
 ├── src/
 │   ├── components/
@@ -117,12 +167,13 @@ FinPulse/
 ├── package.json
 ├── package-lock.json
 ├── README.md
+├── vercel.json
 └── vite.config.js
 ```
 
 ## Getting Started
 
-Follow these steps to clone and run FinPulse on your local machine.
+To run FinPulse locally, follow these steps.
 
 ### Prerequisites
 
@@ -133,7 +184,7 @@ Follow these steps to clone and run FinPulse on your local machine.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Shripad29/FinPulse
+git clone https://github.com/Shripad29/FinPulse.git
 ```
 
 ### 2. Navigate to the project directory
@@ -154,35 +205,36 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed in your terminal to access the application.
+Open the local URL shown in your terminal to access the application.
 
 ## Available Scripts
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Starts the Vite development server |
+| `npm run dev` | Starts the development server |
 | `npm run host` | Exposes the development server on your local network |
-| `npm run build` | Generates an optimized production build |
-| `npm run preview` | Previews the production build locally |
+| `npm run build` | Creates a production build |
+| `npm run preview` | Previews the production build |
 | `npm run lint` | Runs Oxlint checks |
 | `npm test` | Runs tests in watch mode |
-| `npm run test:run` | Runs the complete test suite once |
+| `npm run test:run` | Runs all tests once |
 
 ## Testing
 
-FinPulse includes automated tests built with Vitest and React Testing Library.
+The project uses Vitest and React Testing Library for automated tests.
 
-The tests cover:
+The current test suite covers:
 
-- Transaction and customer analytics calculations.
+- Transaction analytics calculations.
+- Customer analytics calculations.
 - Date formatting utilities.
 - StatCard component rendering.
 - CustomSelect interactions and keyboard navigation.
 - Transaction page functionality and details drawer behavior.
 
-**Verified test results:** 47 tests passed across 6 test files.
+**Latest verified result:** 47 tests passed across 6 test files.
 
-Run the complete test suite:
+To run the tests:
 
 ```bash
 npm run test:run
@@ -190,18 +242,30 @@ npm run test:run
 
 ## Data & Application Scope
 
-FinPulse uses 1,000 locally generated transaction records to simulate a business transaction analytics platform.
+FinPulse uses 1,000 locally generated transaction records.
 
-- Dashboard metrics and charts are calculated from transaction data on the frontend.
-- Transaction search, filtering, sorting, and pagination operate on the simulated dataset.
-- Customer analytics are calculated from transaction records.
-- Application preferences are persisted using browser localStorage.
+The data is used to calculate dashboard metrics, display charts, manage transaction records, and generate customer analytics.
 
-**Technical scope:** This version focuses on frontend development. It does not currently integrate with a backend API, production database, authentication service, or live payment gateway.
+- All transaction calculations happen on the frontend.
+- Search, filtering, sorting, and pagination operate on the generated dataset.
+- Customer metrics are calculated from transaction records.
+- Application preferences are stored in browser localStorage.
+
+**Current limitations:** This is a frontend-focused application. It does not currently use a backend API, production database, authentication service, or live payment gateway. The transaction records are simulated and do not represent real customer or payment information.
+
+## Deployment
+
+The application is deployed on Vercel and connected to the GitHub repository.
+
+**Live URL:** [https://getfinpulse.vercel.app/](https://getfinpulse.vercel.app/)
+
+GitHub updates pushed to the connected branch trigger automatic deployments through Vercel.
+
+A Vercel rewrite configuration is included to support direct access and page refreshes on React Router routes.
 
 ## Future Improvements
 
-Potential enhancements for future versions:
+Some features I would like to explore in future versions:
 
 - Backend API and database integration.
 - User authentication and protected routes.
