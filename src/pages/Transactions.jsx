@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import transactions from "../data/mockTransactions";
 import formatDate from "../utils/formatDate";
 import CustomSelect from "../components/CustomSelect";
@@ -53,17 +53,17 @@ function Transactions({ dateFormat }) {
     setIsDrawerVisible(false);
   };
 
-  // Close the drawer after its animation finishes.
-  const handleCloseDrawer = () => {
-    setIsDrawerVisible(false);
+// Close the drawer after its animation finishes.
+const handleCloseDrawer = useCallback(() => {
+  setIsDrawerVisible(false);
 
-    clearTimeout(closeTimer.current);
+  clearTimeout(closeTimer.current);
 
-    closeTimer.current = setTimeout(() => {
-      setSelectedTransaction(null);
-      setIsDrawerOpen(false);
-    }, 500);
-  };
+  closeTimer.current = setTimeout(() => {
+    setSelectedTransaction(null);
+    setIsDrawerOpen(false);
+  }, 500);
+}, []);
 
   // Close the transaction drawer when Escape is pressed.
   useEffect(() => {
