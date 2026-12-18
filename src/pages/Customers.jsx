@@ -1,5 +1,5 @@
 import transactions from "../data/mockTransactions";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import StatCard from "../components/StatCard";
 import { getCustomerAnalytics } from "../utils/customerAnalytics";
 import formatDate from "../utils/formatDate";
@@ -35,6 +35,22 @@ function Customers({ dateFormat }) {
   const [selectedCustomer, setSelectedCustomer] = useState(null);
 
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+
+  // Close customer details panel when Escape is pressed.
+useEffect(() => {
+  function handleEscapeKey(event) {
+    if (event.key === "Escape" && isDetailsOpen) {
+      setIsDetailsOpen(false);
+    }
+  }
+
+  document.addEventListener("keydown", handleEscapeKey);
+
+  return () => {
+    document.removeEventListener("keydown", handleEscapeKey);
+  };
+}, [isDetailsOpen]);
+
 
   const filteredCustomers = customers.filter((customer) => {
     const searchValue = searchTerm.toLowerCase();

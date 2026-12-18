@@ -65,6 +65,23 @@ function Transactions({ dateFormat }) {
     }, 500);
   };
 
+  // Close the transaction drawer when Escape is pressed.
+  useEffect(() => {
+    if (!selectedTransaction) return;
+
+    function handleEscapeKey(event) {
+      if (event.key === "Escape") {
+        handleCloseDrawer();
+      }
+    }
+
+    document.addEventListener("keydown", handleEscapeKey);
+
+    return () => {
+      document.removeEventListener("keydown", handleEscapeKey);
+    };
+  }, [selectedTransaction, handleCloseDrawer]);
+
   // Filter transactions using both search text and selected status.
   const filteredTransactions = transactions.filter((transaction) => {
     const searchValue = searchTerm.toLowerCase();
@@ -197,8 +214,6 @@ function Transactions({ dateFormat }) {
 
   return (
     <div className="p-8">
-    
-
       {/* Search and filter controls */}
       <div className="mb-6 flex flex-col gap-3 md:flex-row">
         {/* Search transactions */}
@@ -304,7 +319,17 @@ function Transactions({ dateFormat }) {
                 className="border-t border-slate-200 cursor-pointer text-slate-700 hover:bg-slate-50 transition-colors dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
               >
                 <td className="p-4 font-medium text-slate-800 dark:text-white">
-                  {transaction.id}
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      handleOpenDrawer(transaction);
+                    }}
+                    aria-label={`Open details for transaction ${transaction.id}`}
+                    className="rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+                  >
+                    {transaction.id}
+                  </button>
                 </td>
 
                 <td className="p-4">{transaction.customer}</td>
@@ -471,7 +496,6 @@ function Transactions({ dateFormat }) {
               </div>
             </div>
 
-           
             {/* Transaction information */}
             <div className="flex-1 space-y-6 p-6">
               <section>
