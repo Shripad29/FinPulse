@@ -10,6 +10,13 @@ FinPulse simulates a business transaction analytics platform where users can mon
 
 The application uses 1,000 locally generated transaction records to demonstrate practical frontend data handling, filtering, and analytics workflows.
 
+## Live Demo
+
+**Live Application:** https://getfinpulse.vercel.app/
+
+Explore the FinPulse dashboard, manage simulated transactions,
+analyze customer activity, and customize application settings.
+
 ## Key Features
 
 ### Dashboard & Analytics
